@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0e12" />
+  <meta name="description" content="The President's House: an unofficial, educational 3D visualization of the White House through time, weather and seasons." />
+  <title>The President's House: an unofficial 3D White House through time</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d0e12; overflow: hidden; }
+    #app { position: fixed; inset: 0; }
+    #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    #loading { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #1b1d25 0%, #0d0e12 70%); color: #efe9dc; font-family: 'Cormorant Garamond', Georgia, serif; transition: opacity .8s ease; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .box { width: min(560px, 86vw); text-align: center; }
+    #loading h1 { font-weight: 500; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: .02em; margin: 0 0 .25rem; }
+    #loading .sub { font-family: Inter, system-ui, sans-serif; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: #b9b4a6; margin-bottom: 2.2rem; }
+    #loading .bar { height: 2px; background: rgba(239,233,220,.16); border-radius: 2px; overflow: hidden; }
+    #loading .bar i { display: block; height: 100%; width: 0; background: #c9a24a; transition: width .25s ease; }
+    #loading .step { font-family: Inter, system-ui, sans-serif; font-size: .8rem; color: #b9b4a6; margin: .7rem 0 1.6rem; min-height: 1.2em; }
+    #loading .fact { font-size: 1.15rem; line-height: 1.5; font-style: italic; color: #e6e0d2; min-height: 4.5em; transition: opacity .6s ease; }
+    #loading .fine { position: absolute; bottom: 1.2rem; left: 0; right: 0; text-align: center; font-family: Inter, system-ui, sans-serif; font-size: .7rem; color: #8d8879; padding: 0 1rem; }
+    #fallback { display: none; position: fixed; inset: 0; z-index: 200; place-items: center; background: #0d0e12; color: #efe9dc; font-family: Inter, system-ui, sans-serif; text-align: center; padding: 2rem; }
+    #fallback.show { display: grid; }
+    #fallback h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 2rem; }
+    #fallback p { max-width: 34rem; line-height: 1.6; color: #cfc9ba; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl" tabindex="0" role="img" aria-label="Interactive 3D view of the White House. Use the controls to change the time, weather and historical era."></canvas>
+    <div id="hud"></div>
+  </div>
+  <div id="loading" role="status" aria-live="polite">
+    <div class="box">
+      <h1>The President&rsquo;s House</h1>
+      <div class="sub">An unofficial educational visualization</div>
+      <div class="bar"><i id="load-bar"></i></div>
+      <div class="step" id="load-step">Starting up&hellip;</div>
+      <div class="fact" id="load-fact"></div>
+    </div>
+    <div class="fine">Not affiliated with the White House or the U.S. government.</div>
+  </div>
+  <div id="fallback" role="alert">
+    <div>
+      <h2>This experience needs WebGL 2</h2>
+      <p>Your browser or device could not start a WebGL 2 graphics context. Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration enabled, then reload this page.</p>
+      <p>The President&rsquo;s House is an unofficial, educational visualization and is not affiliated with the White House or the U.S. government.</p>
+    </div>
+  </div>
+  <noscript><p style="color:#efe9dc;font-family:sans-serif;padding:2rem">This experience needs JavaScript and WebGL 2.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
